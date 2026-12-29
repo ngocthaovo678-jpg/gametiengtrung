@@ -4,206 +4,395 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ôn Tập Tiếng Trung</title>
+  <!-- Font chữ dễ thương cho tiếng Việt & chuẩn nét cho tiếng Trung -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f7f6;
+      --bg-grad: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #e0e7ff 100%);
       --card: #ffffff;
-      --primary: #0f766e;
-      --primary-hover: #115e59;
+      --primary: #0284c7;
+      --primary-light: #38bdf8;
+      --primary-soft: #e0f2fe;
+      --primary-hover: #0369a1;
       --accent: #f59e0b;
-      --danger: #dc2626;
-      --success: #16a34a;
-      --text: #1e293b;
+      --danger: #ef4444;
+      --success: #10b981;
+      --text: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
+      --border: #bae6fd;
+      --shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.12), 0 4px 10px -2px rgba(2, 132, 199, 0.06);
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
+      font-family: "Quicksand", "Noto Sans SC", sans-serif;
+      background: var(--bg-grad);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 16px;
+      padding: 20px 14px;
     }
+
+    .hanzi-text {
+      font-family: "Noto Sans SC", "Quicksand", sans-serif;
+    }
+
     .container {
       width: 100%;
-      max-width: 720px;
+      max-width: 760px;
     }
+
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      padding: 0 4px;
     }
+
     h1 {
-      font-size: 1.35rem;
+      font-size: 1.65rem;
+      font-weight: 700;
       margin: 0;
       color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
+
     .status {
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
     }
+
+    .status.error {
+      color: var(--danger);
+    }
+
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-      margin-bottom: 16px;
+      border: 2px solid #e0f2fe;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
     }
+
     .row {
       display: flex;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
       align-items: center;
     }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .filter-group label {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 700;
+      padding-left: 4px;
+    }
+
     select, input[type="text"], button {
-      font-family: inherit;
+      font-family: "Quicksand", "Noto Sans SC", sans-serif;
       font-size: 0.95rem;
-      border-radius: 10px;
+      border-radius: 14px;
     }
+
     select, input[type="text"] {
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      background: #fff;
+      border: 2px solid var(--border);
+      padding: 10px 14px;
+      background: #f8fafc;
       color: var(--text);
+      font-weight: 600;
+      outline: none;
+      transition: 0.2s;
+      max-width: 100%;
     }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--primary-light);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+    }
+
     button {
       border: none;
-      padding: 10px 16px;
+      padding: 11px 18px;
       cursor: pointer;
-      font-weight: 600;
-      transition: 0.15s ease;
+      font-weight: 700;
+      transition: all 0.18s ease;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-    .btn-outline:hover { background: #f8fafc; }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-sm { padding: 7px 12px; font-size: 0.85rem; }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 2px solid var(--border);
+      color: var(--primary);
+    }
+    .btn-outline:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary-light);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      border-radius: 12px;
+    }
+
     .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
     }
+
     .game-btn {
       text-align: left;
-      padding: 16px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      padding: 18px;
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 18px;
       cursor: pointer;
-      transition: 0.15s;
+      transition: all 0.2s ease;
     }
+
     .game-btn:hover {
       border-color: var(--primary);
-      background: #f0fdfa;
+      background: #e0f2fe;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 16px rgba(2, 132, 199, 0.12);
     }
-    .game-btn strong { display: block; font-size: 1rem; color: var(--primary); margin-bottom: 4px; }
-    .game-btn span { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+
+    .game-btn strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .game-btn span {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+      line-height: 1.4;
+      display: block;
+    }
 
     /* Game Area */
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
-      gap: 8px;
+      margin-bottom: 16px;
+      gap: 10px;
       flex-wrap: wrap;
     }
+
     .stats {
-      font-size: 0.9rem;
-      color: var(--muted);
-      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
     }
+
     .prompt-box {
       text-align: center;
-      padding: 26px 16px;
-      background: #f8fafc;
-      border-radius: 12px;
-      margin-bottom: 16px;
+      padding: 28px 18px;
+      background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+      border: 2px solid #bae6fd;
+      border-radius: 20px;
+      margin-bottom: 18px;
     }
-    .prompt-label { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
-    .prompt-main { font-size: 2rem; font-weight: 700; line-height: 1.4; }
-    .prompt-sub { font-size: 1rem; color: var(--muted); margin-top: 8px; }
+
+    .prompt-label {
+      font-size: 0.88rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .prompt-main {
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #0c4a6e;
+    }
+
+    .prompt-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
     .options {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
     }
+
     .opt-btn {
       text-align: left;
-      padding: 14px 16px;
+      padding: 14px 18px;
       background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 500;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
     }
-    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f0fdfa; }
-    .opt-btn.correct { background: #dcfce7; border-color: var(--success); color: #14532d; }
-    .opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary-light);
+      background: #f0f9ff;
+      color: var(--primary);
+    }
+
+    .opt-btn.correct {
+      background: #d1fae5;
+      border-color: var(--success);
+      color: #065f46;
+    }
+
+    .opt-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
     .feedback {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 0.95rem;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-size: 0.98rem;
+      font-weight: 600;
       display: none;
+      line-height: 1.5;
     }
-    .feedback.ok { display: block; background: #dcfce7; color: #14532d; }
-    .feedback.err { display: block; background: #fee2e2; color: #7f1d1d; }
+
+    .feedback.ok {
+      display: block;
+      background: #d1fae5;
+      color: #065f46;
+      border: 2px solid #6ee7b7;
+    }
+
+    .feedback.err {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 2px solid #fca5a5;
+    }
 
     /* Matching game */
     .match-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
-    .match-col { display: flex; flex-direction: column; gap: 8px; }
+
     .match-item {
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      padding: 14px 12px;
+      border: 2px solid #bae6fd;
+      border-radius: 14px;
       background: #fff;
       text-align: center;
       cursor: pointer;
-      font-weight: 500;
+      font-weight: 600;
+      transition: 0.15s;
     }
-    .match-item.selected { border-color: var(--primary); background: #ccfbf1; }
-    .match-item.matched { background: #dcfce7; border-color: var(--success); opacity: 0.65; cursor: default; }
+
+    .match-item:hover:not(.matched) {
+      background: #f0f9ff;
+      border-color: var(--primary);
+    }
+
+    .match-item.selected {
+      border-color: var(--primary);
+      background: #bae6fd;
+      color: #0c4a6e;
+    }
+
+    .match-item.matched {
+      background: #d1fae5;
+      border-color: var(--success);
+      color: #065f46;
+      opacity: 0.7;
+      cursor: default;
+    }
 
     /* Tile / Arrange game */
     .tile-zone {
-      min-height: 54px;
-      border: 2px dashed var(--border);
-      border-radius: 12px;
-      padding: 10px;
+      min-height: 62px;
+      border: 2px dashed #7dd3fc;
+      border-radius: 16px;
+      padding: 12px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       align-items: center;
       justify-content: center;
       margin-bottom: 14px;
       background: #fff;
     }
+
     .tile {
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #f0fdfa;
-      color: var(--primary);
-      font-size: 1.25rem;
-      font-weight: 600;
+      padding: 10px 16px;
+      border: 2px solid #7dd3fc;
+      border-radius: 14px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 1.35rem;
+      font-weight: 700;
+      font-family: "Noto Sans SC", sans-serif;
       cursor: pointer;
     }
+
+    .tile:hover {
+      background: #bae6fd;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -211,7 +400,7 @@
   <div class="container">
     <header>
       <div>
-        <h1>Ôn Tập Tiếng Trung</h1>
+        <h1>☁️ Ôn Tập Tiếng Trung</h1>
         <div id="syncStatus" class="status">Đang tải dữ liệu từ Google Sheet...</div>
       </div>
       <div class="row">
@@ -221,15 +410,15 @@
 
     <!-- Màn hình Menu -->
     <section id="menuView" class="card">
-      <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
-        <div>
-          <label for="tagFilter" class="status">Lọc theo Tag:</label>
+      <div class="row" style="justify-content: space-between;">
+        <div class="filter-group">
+          <label for="tagFilter">🏷️ Lọc theo Tag</label>
           <select id="tagFilter" onchange="onFilterChange()">
             <option value="ALL">Tất cả từ vựng</option>
           </select>
         </div>
-        <div>
-          <label for="modeDir" class="status">Hướng hỏi:</label>
+        <div class="filter-group">
+          <label for="modeDir">🔄 Hướng hỏi</label>
           <select id="modeDir">
             <option value="RANDOM">Ngẫu nhiên các chiều</option>
             <option value="H2V">Hán tự → Tiếng Việt</option>
@@ -268,21 +457,21 @@
     <section id="gameView" class="card hidden">
       <div class="topbar">
         <button class="btn-outline btn-sm" onclick="exitGame()">← Thoát ra Menu</button>
-        <div id="gameStats" class="stats">Đúng: 0 | Chuỗi: 0</div>
+        <div id="gameStats" class="stats">Đúng: 0 | Sai: 0 | Chuỗi: 0</div>
       </div>
       <div id="gameArea"></div>
       <div id="feedback" class="feedback"></div>
-      <div id="nextWrap" class="row hidden" style="justify-content: flex-end; margin-top: 12px;">
+      <div id="nextWrap" class="row hidden" style="justify-content: flex-end; margin-top: 14px;">
         <button class="btn-primary" onclick="nextRound()">Câu tiếp theo →</button>
       </div>
     </section>
   </div>
 
   <script>
-    // >>> DÁN LINK CSV TỪ GOOGLE SHEET (Publish to web) VÀO ĐÂY <<<
-    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1vdARls6QrZcdqn6sqp_6jge4tCma1cP18J92rFZAJHY/edit?gid=0#gid=0";
+    // >>> DÁN LINK CSV TỪ GOOGLE SHEET (Publish to web -> Comma-separated values (.csv)) VÀO ĐÂY <<<
+    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1vdARls6QrZcdqn6sqp_6jge4tCma1cP18J92rFZAJHY/export?format=csv&gid=0";
 
-    // Dữ liệu mẫu dự phòng khi chưa dán link
+    // Dữ liệu mẫu dự phòng khi chưa dán link hoặc link lỗi
     const FALLBACK_DATA = [
       { id: "95adab16-5b97-471b-a0c8-e90f1e56298a", hanzi: "我很好!", pinyin: "Wǒ hěn hǎo!", meaning: "Mình rất khỏe!", tag: "" },
       { id: "d2e71c0c-14cf-42ad-85be-587cb701602a", hanzi: "你好!", pinyin: "Nǐ hǎo!", meaning: "Xin chào!", tag: "Tag C" },
@@ -300,6 +489,18 @@
     let stats = { right: 0, wrong: 0, streak: 0 };
     let matchState = { left: null, right: null, matchedCount: 0, total: 0 };
     let arrangeState = { target: "", picked: [], pool: [] };
+
+    // Tự sửa link nếu người dùng lỡ copy link pubhtml thay vì output=csv
+    function normalizeSheetUrl(url) {
+      let clean = (url || "").trim();
+      if (clean.includes("/pubhtml")) {
+        clean = clean.replace("/pubhtml", "/pub?output=csv");
+      }
+      if (clean.includes("/pub") && !clean.includes("output=csv")) {
+        clean += (clean.includes("?") ? "&" : "?") + "output=csv";
+      }
+      return clean;
+    }
 
     function parseCSV(text) {
       const rows = [];
@@ -326,17 +527,29 @@
 
     async function loadFromSheet() {
       const statusEl = document.getElementById("syncStatus");
+      statusEl.classList.remove("error");
+
       if (!GOOGLE_SHEET_CSV_URL || GOOGLE_SHEET_CSV_URL.includes("DAN_LINK_CSV")) {
         allWords = FALLBACK_DATA;
         statusEl.textContent = "Đang dùng 6 câu mẫu (chưa gắn link Google Sheet)";
         populateTags();
         return;
       }
+
       try {
         statusEl.textContent = "Đang đồng bộ Google Sheet...";
-        const res = await fetch(GOOGLE_SHEET_CSV_URL + (GOOGLE_SHEET_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now());
+        const url = normalizeSheetUrl(GOOGLE_SHEET_CSV_URL);
+        const res = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now());
         const csv = await res.text();
+
+        // Chặn lỗi nếu Google trả về trang HTML thay vì file CSV
+        if (csv.trim().startsWith("<!DOCTYPE") || csv.trim().startsWith("<html") || csv.includes("<script")) {
+          throw new Error("NOT_CSV");
+        }
+
         const rows = parseCSV(csv);
+        if (!rows.length) throw new Error("EMPTY");
+
         const header = rows[0].map(h => h.toLowerCase().trim());
         const idx = (name, fallback) => {
           const i = header.indexOf(name.toLowerCase());
@@ -349,24 +562,24 @@
         const iId = idx("id", 6);
 
         allWords = rows.slice(1).map((r, n) => ({
-          hanzi: r[iHanzi] || "",
-          pinyin: r[iPinyin] || "",
-          meaning: r[iMeaning] || "",
-          tag: r[iTag] || "",
-          id: r[iId] || String(n)
+          hanzi: (r[iHanzi] || "").trim(),
+          pinyin: (r[iPinyin] || "").trim(),
+          meaning: (r[iMeaning] || "").trim(),
+          tag: (r[iTag] || "").trim(),
+          id: (r[iId] || String(n)).trim()
         })).filter(w => w.hanzi && (w.meaning || w.pinyin));
 
-        localStorage.setItem("cached_vocab_v1", JSON.stringify(allWords));
+        localStorage.setItem("cached_vocab_v2", JSON.stringify(allWords));
         statusEl.textContent = `Đã đồng bộ ${allWords.length} từ/câu từ Google Sheet`;
       } catch (e) {
-        const cached = localStorage.getItem("cached_vocab_v1");
-        if (cached) {
-          allWords = JSON.parse(cached);
-          statusEl.textContent = `Không tải được mạng, đang dùng bộ nhớ đệm (${allWords.length} từ)`;
+        statusEl.classList.add("error");
+        if (e.message === "NOT_CSV") {
+          statusEl.textContent = "Lỗi: Link Google Sheet chưa đúng định dạng CSV (hãy chọn 'Comma-separated values (.csv)' khi Publish to web)";
         } else {
-          allWords = FALLBACK_DATA;
-          statusEl.textContent = "Lỗi tải Sheet, đang dùng dữ liệu mẫu";
+          statusEl.textContent = "Không tải được Google Sheet, đang dùng dữ liệu tạm";
         }
+        const cached = localStorage.getItem("cached_vocab_v2");
+        allWords = cached ? JSON.parse(cached) : FALLBACK_DATA;
       }
       populateTags();
     }
@@ -374,11 +587,18 @@
     function populateTags() {
       const sel = document.getElementById("tagFilter");
       const prev = sel.value;
-      const tags = [...new Set(allWords.map(w => w.tag).filter(Boolean))].sort();
+      // Chỉ lấy các tag hợp lệ, ngắn gọn
+      const tags = [...new Set(allWords.map(w => w.tag).filter(t => t && t.length <= 40))].sort();
       sel.innerHTML = `<option value="ALL">Tất cả (${allWords.length})</option>` +
-        tags.map(t => `<option value="${t}">${t}</option>`).join("");
+        tags.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
       if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
       onFilterChange();
+    }
+
+    function escapeHtml(s) {
+      return (s || "").replace(/[&<>"']/g, m => ({
+        "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
+      })[m]);
     }
 
     function onFilterChange() {
@@ -460,10 +680,10 @@
     }
 
     function getPromptAndAnswer(item, dir) {
-      if (dir === "H2V") return { label: "Hán tự → Nghĩa Việt", prompt: item.hanzi, sub: "", answer: item.meaning, field: "meaning", audio: item.hanzi };
-      if (dir === "H2P") return { label: "Hán tự → Pinyin", prompt: item.hanzi, sub: "", answer: item.pinyin, field: "pinyin", audio: item.hanzi };
-      if (dir === "P2H") return { label: "Pinyin → Hán tự", prompt: item.pinyin, sub: "", answer: item.hanzi, field: "hanzi", audio: item.hanzi };
-      return { label: "Tiếng Việt → Hán tự", prompt: item.meaning, sub: "", answer: item.hanzi, field: "hanzi", audio: item.hanzi };
+      if (dir === "H2V") return { label: "Hán tự → Nghĩa Việt", prompt: item.hanzi, answer: item.meaning, field: "meaning", isHanziPrompt: true };
+      if (dir === "H2P") return { label: "Hán tự → Pinyin", prompt: item.hanzi, answer: item.pinyin, field: "pinyin", isHanziPrompt: true };
+      if (dir === "P2H") return { label: "Pinyin → Hán tự", prompt: item.pinyin, answer: item.hanzi, field: "hanzi", isHanziPrompt: false };
+      return { label: "Tiếng Việt → Hán tự", prompt: item.meaning, answer: item.hanzi, field: "hanzi", isHanziPrompt: false };
     }
 
     // 1. Trắc nghiệm
@@ -474,13 +694,13 @@
       document.getElementById("gameArea").innerHTML = `
         <div class="prompt-box">
           <div class="prompt-label">${qa.label}</div>
-          <div class="prompt-main">${qa.prompt}</div>
-          <div class="row" style="justify-content:center; margin-top:10px;">
+          <div class="prompt-main ${qa.isHanziPrompt ? 'hanzi-text' : ''}">${escapeHtml(qa.prompt)}</div>
+          <div class="row" style="justify-content:center; margin-top:12px;">
             <button class="btn-outline btn-sm" onclick="speak('${currentItem.hanzi.replace(/'/g, "\\'")}')">🔊 Nghe phát âm</button>
           </div>
         </div>
         <div class="options">
-          ${opts.map((o, i) => `<button class="opt-btn" id="opt-${i}" onclick="checkQuiz(${i}, '${o.id}')">${o[qa.field]}</button>`).join("")}
+          ${opts.map((o, i) => `<button class="opt-btn ${qa.field === 'hanzi' ? 'hanzi-text' : ''}" id="opt-${i}" onclick="checkQuiz(${i}, '${escapeHtml(o.id)}')">${escapeHtml(o[qa.field])}</button>`).join("")}
         </div>
       `;
     }
@@ -494,8 +714,8 @@
       else { stats.wrong++; stats.streak = 0; }
       updateStats();
       showFeedback(ok, ok
-        ? `<strong>Chính xác!</strong> ${currentItem.hanzi} (${currentItem.pinyin}) — ${currentItem.meaning}`
-        : `<strong>Chưa đúng!</strong> Đáp án: ${currentItem.hanzi} (${currentItem.pinyin}) — ${currentItem.meaning}`
+        ? `<strong>Chính xác! 🎉</strong> <span class="hanzi-text">${escapeHtml(currentItem.hanzi)}</span> (${escapeHtml(currentItem.pinyin)}) — ${escapeHtml(currentItem.meaning)}`
+        : `<strong>Chưa đúng rồi!</strong> Đáp án: <span class="hanzi-text">${escapeHtml(currentItem.hanzi)}</span> (${escapeHtml(currentItem.pinyin)}) — ${escapeHtml(currentItem.meaning)}`
       );
     }
 
@@ -506,8 +726,8 @@
       document.getElementById("gameArea").innerHTML = `
         <div class="prompt-box">
           <div class="prompt-label">${qa.label} (Tự gõ tay)</div>
-          <div class="prompt-main">${qa.prompt}</div>
-          <div class="row" style="justify-content:center; margin-top:10px;">
+          <div class="prompt-main ${qa.isHanziPrompt ? 'hanzi-text' : ''}">${escapeHtml(qa.prompt)}</div>
+          <div class="row" style="justify-content:center; margin-top:12px;">
             <button class="btn-outline btn-sm" onclick="speak('${currentItem.hanzi.replace(/'/g, "\\'")}')">🔊 Nghe phát âm</button>
           </div>
         </div>
@@ -527,8 +747,8 @@
       else { stats.wrong++; stats.streak = 0; }
       updateStats();
       showFeedback(ok, ok
-        ? `<strong>Tuyệt vời!</strong> ${currentItem.hanzi} (${currentItem.pinyin}) — ${currentItem.meaning}`
-        : `<strong>Chưa khớp!</strong> Đáp án đúng: <b>${target}</b><br>${currentItem.hanzi} (${currentItem.pinyin}) — ${currentItem.meaning}`
+        ? `<strong>Tuyệt vời! 🎉</strong> <span class="hanzi-text">${escapeHtml(currentItem.hanzi)}</span> (${escapeHtml(currentItem.pinyin)}) — ${escapeHtml(currentItem.meaning)}`
+        : `<strong>Chưa khớp!</strong> Đáp án đúng: <b class="hanzi-text">${escapeHtml(target)}</b><br><span class="hanzi-text">${escapeHtml(currentItem.hanzi)}</span> (${escapeHtml(currentItem.pinyin)}) — ${escapeHtml(currentItem.meaning)}`
       );
     }
 
@@ -540,13 +760,13 @@
       const rightItems = shuffle(set);
       matchState = { left: null, right: null, matchedCount: 0, total: count };
       document.getElementById("gameArea").innerHTML = `
-        <div class="prompt-label" style="text-align:center; margin-bottom:10px;">Chọn 1 ô bên trái (Hán tự) và 1 ô tương ứng bên phải (Nghĩa Việt)</div>
+        <div class="prompt-label" style="text-align:center; margin-bottom:12px;">Chọn 1 ô bên trái (Hán tự) và 1 ô tương ứng bên phải (Nghĩa Việt)</div>
         <div class="match-grid">
           <div class="match-col">
-            ${leftItems.map(w => `<div class="match-item" data-side="left" data-id="${w.id}" onclick="pickMatch(this)">${w.hanzi}</div>`).join("")}
+            ${leftItems.map(w => `<div class="match-item hanzi-text" data-side="left" data-id="${escapeHtml(w.id)}" onclick="pickMatch(this)">${escapeHtml(w.hanzi)}</div>`).join("")}
           </div>
           <div class="match-col">
-            ${rightItems.map(w => `<div class="match-item" data-side="right" data-id="${w.id}" onclick="pickMatch(this)">${w.meaning}</div>`).join("")}
+            ${rightItems.map(w => `<div class="match-item" data-side="right" data-id="${escapeHtml(w.id)}" onclick="pickMatch(this)">${escapeHtml(w.meaning)}</div>`).join("")}
           </div>
         </div>
       `;
@@ -569,7 +789,7 @@
           stats.right++; stats.streak++;
           updateStats();
           if (matchState.matchedCount === matchState.total) {
-            showFeedback(true, "<strong>Hoàn thành bảng nối!</strong> Bấm 'Câu tiếp theo' để qua bộ mới.");
+            showFeedback(true, "<strong>Hoàn thành bảng nối! 🎉</strong> Bấm 'Câu tiếp theo' để qua bộ mới.");
           }
         } else {
           stats.wrong++; stats.streak = 0;
@@ -589,11 +809,11 @@
       document.getElementById("gameArea").innerHTML = `
         <div class="prompt-box">
           <div class="prompt-label">Xếp chữ Hán theo đúng thứ tự</div>
-          <div class="prompt-main" style="font-size:1.4rem;">${currentItem.meaning}</div>
-          <div class="prompt-sub">${currentItem.pinyin}</div>
+          <div class="prompt-main" style="font-size:1.45rem;">${escapeHtml(currentItem.meaning)}</div>
+          <div class="prompt-sub">${escapeHtml(currentItem.pinyin)}</div>
         </div>
         <div id="pickedZone" class="tile-zone"></div>
-        <div id="poolZone" class="tile-zone" style="border-style:solid; background:#f8fafc;"></div>
+        <div id="poolZone" class="tile-zone" style="border-style:solid; background:#f0f9ff;"></div>
         <div class="row" style="justify-content:center;">
           <button class="btn-outline" onclick="renderArrange()">Làm lại câu này</button>
           <button class="btn-primary" onclick="checkArrange()">Kiểm tra</button>
@@ -617,8 +837,8 @@
       else { stats.wrong++; stats.streak = 0; }
       updateStats();
       showFeedback(ok, ok
-        ? `<strong>Đúng rồi!</strong> ${currentItem.hanzi}`
-        : `<strong>Chưa đúng!</strong> Thứ tự đúng: <b>${currentItem.hanzi}</b>`
+        ? `<strong>Đúng rồi! 🎉</strong> <span class="hanzi-text">${escapeHtml(currentItem.hanzi)}</span>`
+        : `<strong>Chưa đúng!</strong> Thứ tự đúng: <b class="hanzi-text">${escapeHtml(currentItem.hanzi)}</b>`
       );
     }
 
@@ -627,10 +847,10 @@
       document.getElementById("gameArea").innerHTML = `
         <div class="prompt-box" style="cursor:pointer;" onclick="flipCard()">
           <div class="prompt-label">Bấm vào thẻ để xem đáp án</div>
-          <div class="prompt-main">${currentItem.hanzi}</div>
-          <div id="cardBack" class="hidden" style="margin-top:14px; padding-top:14px; border-top:1px solid #e2e8f0;">
-            <div style="font-size:1.2rem; color:var(--primary); font-weight:600;">${currentItem.pinyin}</div>
-            <div style="font-size:1.1rem; margin-top:6px;">${currentItem.meaning}</div>
+          <div class="prompt-main hanzi-text">${escapeHtml(currentItem.hanzi)}</div>
+          <div id="cardBack" class="hidden" style="margin-top:16px; padding-top:16px; border-top:2px dashed #7dd3fc;">
+            <div style="font-size:1.25rem; color:var(--primary); font-weight:700;">${escapeHtml(currentItem.pinyin)}</div>
+            <div style="font-size:1.15rem; margin-top:6px; font-weight:600;">${escapeHtml(currentItem.meaning)}</div>
           </div>
         </div>
         <div class="row" style="justify-content:center;">
