@@ -326,7 +326,13 @@
     }
 
     function escapeHtml(s) {
-      return (s || "").replace(/[&<>"']/g, m => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" })[m]);
+      return String(s || "").replace(/[&<>"']/g, (m) => ({
+    "&": "\u0026amp;",
+    "<": "\u0026lt;",
+    ">": "\u0026gt;",
+    '"': "\u0026quot;",
+    "'": "\u0027"
+    })[m]);
     }
 
     function populateTags() {
